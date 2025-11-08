@@ -1,0 +1,147 @@
+/* FoodCard.css - visual styles inspired by the Figma Food Card UI */
+
+.food-card {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, rgba(255,255,255,0.98), #ffffff);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(68, 80, 131, 0.1);
+  border: 1px solid rgba(1, 4, 11, 0.06);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.food-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(2, 7, 27, 0.14);
+}
+
+/* Image area */
+.food-image-wrap {
+  position: relative;
+  width: 100%;
+  padding-top: 62%; /* 16:10-ish ratio; adjust as needed */
+  overflow: hidden;
+  background: linear-gradient(180deg, #294b8d 0%, #fff 100%);
+}
+
+.food-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 350ms ease;
+}
+.food-card:hover .food-image {
+  transform: scale(1.03);
+}
+
+/* Favorite button (top-left or right) */
+.fav-btn {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  background: rgba(255,255,255,0.85);
+  border: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(2,6,23,0.08);
+  font-size: 16px;
+  color: #ef4444;
+  transition: background 150ms ease, transform 120ms ease;
+}
+.fav-btn:hover { transform: scale(1.06); }
+.fav-btn.fav-on {
+  background: linear-gradient(180deg, #ffeced, #ffe6e8);
+  color: #dc2626;
+}
+
+/* Top-right meta (time) */
+.meta-top-right {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+}
+.meta-time {
+  display: inline-block;
+  background: rgba(0,0,0,0.5);
+  color: white;
+  padding: 6px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  backdrop-filter: blur(6px);
+}
+
+/* Body */
+.food-body {
+  padding: 14px 14px 18px 14px;
+}
+
+.food-title {
+  margin: 0 0 6px 0;
+  font-size: 1.5rem;
+  color: #144471;
+  line-height: 1.15;
+  font: bold;
+}
+.food-sub {
+  margin: 0 0 10px 0;
+  color: #64748b;
+  font-size: 0.92rem;
+}
+
+/* row: rating + tags */
+.food-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #f59e0b;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.rating .rating-value {
+  color: #0b1220;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.rating .star {
+  color: #fbbf24;
+  opacity: 0.95;
+}
+.rating .star.filled { color: #f97316; }
+
+.tags {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: flex-end;
+}
+.tag {
+  background: rgba(99,102,241,0.09);
+  color: #0c0a29;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.578);
+}
+
+.btn{
+    :hover {
+        background-color: #042457;
+    }
+}
