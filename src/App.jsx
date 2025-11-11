@@ -4,6 +4,7 @@ import food1 from './assets/food1.jpg'
 import food2 from './assets/food2.jpg'
 import food3 from './assets/food3.jpg'
 import AddToCart from './components/addtocart'
+import Navbar from './components/navbar'
 import './index.css' // keep index.css (tailwind directives)
 
 const sample = [
@@ -12,8 +13,6 @@ const sample = [
   { image: food3, title: 'Avocado Toast Deluxe', subtitle: 'Quick breakfast with a twist', rating: 4.2, tags: ['Breakfast','Quick'], price: '$8' },
   { image: food3, title: 'Grilled Salmon Bowl', subtitle: 'Fresh & healthy', rating: 4.8, tags: ['Fish','Healthy'], price: '$16' },
 ]
-
-
 
 export default function App() {
   const [cart, setCart] = useState([])
@@ -47,12 +46,19 @@ export default function App() {
   }, 0)
 
   return (
-    <div className="min-h-screen flex justify-center bg-gradient-to-b from-blue-500 to-white py-8">
+  <div className="min-h-screen flex justify-center bg-gradient-to-b from-blue-950 to-white py-8">
       <div className="w-full max-w-6xl p-6">
+        {/* Navbar (desktop + mobile) */}
+        <div className="mb-6">
+          <Navbar />
+        </div>
+
         <header className="flex items-center justify-between mb-6">
           <div>
-            <h1 className="text-3xl sm:text-5xl font-bold text-white bg-clip-text text-transparent">Foody</h1>
-            <p className="text-sm text-white  mt-1">Delicious recipes — curated for you</p>
+            <h1 className="text-3xl sm:text-5xl font-bold text-white bg-clip-text text-transparent">
+              Foody
+            </h1>
+            <p className="text-sm text-white mt-1">Delicious recipes — curated for you</p>
           </div>
 
           <div className="text-right">
@@ -62,7 +68,9 @@ export default function App() {
             >
               Cart ({itemCount})
             </button>
-            <div className="text-xs text-black mt-1">{total ? `Total: $${total.toFixed(2)}` : 'Cart empty'}</div>
+            <div className="text-xs text-black mt-1">
+              {total ? `Total: $${total.toFixed(2)}` : 'Cart empty'}
+            </div>
           </div>
         </header>
 
